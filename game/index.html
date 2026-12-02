@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEYCHAIN — the word game where every word must start where the last one ended</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <p id="status" class="sr-only" aria-live="polite"></p>
+
+  <section id="screen-title" class="screen">
+    <h1 class="game-title">KEYCHAIN</h1>
+    <p class="tagline">Every word must start where the last one ended — and carry the key letter.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Chain it:</strong> each word starts with the last letter of the word before it.</li>
+        <li><strong>Carry the key:</strong> every word must contain the round's key letter, shown in amber.</li>
+        <li><strong>Real words only:</strong> 3 letters or more, from the wordbook, never used twice.</li>
+      </ol>
+      <p class="howto-detail">3 rounds, 8 words a round. Longer words score more. A word that carries the key letter twice earns +3. A word of 7 letters or more earns +5. Every valid word in a row adds +1 combo.</p>
+      <p class="controls"><strong>Controls:</strong> type the word, press Enter to play it. Backspace to fix it. Mouse works too.</p>
+    </div>
+    <button id="start-button" class="big-button" type="button">Play — press Enter or click</button>
+    <p class="seed-note">Round 1 starts from APPLE, key letter A.</p>
+  </section>
+
+  <section id="screen-play" class="screen" hidden>
+    <header class="play-header">
+      <div class="brand">KEYCHAIN</div>
+      <div class="round-line">Round <span id="round-now">1</span> of 3</div>
+      <div class="score-line">Score <span id="score-now">0</span></div>
+    </header>
+    <div class="key-row">
+      <div class="key-tile"><span class="key-label">KEY LETTER</span><span id="key-letter" class="key-letter">A</span></div>
+      <div class="key-hint">Every word this round must contain this letter.</div>
+      <div class="progress">Words <span id="words-now">0</span> of 8</div>
+    </div>
+    <div class="play-grid">
+      <ol id="chain" class="chain"></ol>
+      <div class="side">
+        <div class="seed-card">
+          <div class="seed-label">The chain starts from</div>
+          <div id="seed-word" class="seed-word">APPLE</div>
+          <div class="seed-hint"><span id="seed-hint-word">Your first word</span> must start with <strong id="seed-last">E</strong>.</div>
+        </div>
+        <div class="combo-card">
+          <div>Combo <span id="combo-now">0</span></div>
+          <div>Best word <span id="best-now">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="input-row">
+      <label for="word-input" class="input-label">Your word</label>
+      <input id="word-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="15" placeholder="TYPE A WORD">
+      <button id="play-button" class="big-button" type="button">Play it</button>
+      <button id="giveup-button" class="quiet-button" type="button">Give up round</button>
+    </div>
+    <p id="feedback" class="feedback">Type a word that starts with E and carries the key letter A.</p>
+  </section>
+
+  <section id="screen-end" class="screen" hidden>
+    <h1 class="game-title">Chain complete</h1>
+    <p class="tagline">Three rounds, one chain of words, every link carrying its key letter.</p>
+    <div class="final-score">Total score <span id="final-score">0</span></div>
+    <div class="final-stats">
+      <div>Longest word <span id="final-longest">—</span></div>
+      <div>Best word <span id="final-best">—</span></div>
+      <div>Words played <span id="final-count">0</span></div>
+    </div>
+    <ol id="final-chain" class="chain final-chain"></ol>
+    <button id="again-button" class="big-button" type="button">Play again — press Enter or click</button>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
